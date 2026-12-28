@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo Oficial — Engenharia de Manutenção | Felipe de Deus</title>
+  <meta name="description" content="Livro Completo (297 p.), 14 Guias Práticos e 35 Planilhas (.xlsx) de Engenharia de Manutenção ao longo do ciclo de vida dos ativos, por Felipe de Deus.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #1F3A5F;
+      --navy-dark: #162A45;
+      --slate: #2F3A45;
+      --muted: #5A6572;
+      --bg: #F2F4F6;
+      --surface: #FFFFFF;
+      --border: #D9DDE2;
+      --copper: #B5651D;
+      --copper-light: #FFF6EE;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--slate);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    header {
+      background: var(--navy);
+      color: #FFF;
+      padding: 44px 0 48px;
+      border-bottom: 4px solid var(--copper);
+    }
+    .eyebrow {
+      display: inline-block;
+      color: #F4A261;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    header h1 {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: clamp(1.85rem, 3.6vw, 2.55rem);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    header p {
+      color: #DCE5F0;
+      font-size: 1.08rem;
+      max-width: 720px;
+    }
+    .featured-section { padding: 36px 0 20px; }
+    .featured-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    @media (max-width: 860px) { .featured-grid { grid-template-columns: 1fr; } }
+    .kit-hero {
+      background: var(--navy-dark);
+      color: #FFF;
+      border-radius: 12px;
+      padding: 28px;
+      border: 2px solid var(--copper);
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width: 600px) {
+      .kit-hero { grid-template-columns: 1fr; text-align: left; }
+      .kit-hero img { max-width: 210px; }
+    }
+    .kit-hero img { width: 100%; border-radius: 8px; border: 1px solid rgba(255,255,255,0.18); display: block; }
+    .kit-badge {
+      display: inline-block;
+      background: var(--copper);
+      color: #FFF;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    .kit-hero h2 {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.45rem;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .kit-hero p { font-size: 0.95rem; color: #DCE5F0; margin-bottom: 14px; }
+    .kit-price-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+    .kit-price { font-family: 'Source Serif 4', Georgia, serif; font-size: 2rem; font-weight: 700; color: #F4A261; }
+    .kit-anchor { font-size: 0.88rem; color: #A6B8CC; }
+    .btn-primary {
+      display: inline-block;
+      background: var(--copper);
+      color: #FFF;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 6px;
+      font-size: 0.98rem;
+      transition: filter 0.15s;
+    }
+    .btn-primary:hover { filter: brightness(1.1); }
+    .entry-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--navy);
+      border-radius: 12px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .entry-box h2 {
+      font-family: 'Source Serif 4', Georgia, serif;
+      color: var(--navy);
+      font-size: 1.32rem;
+      margin: 8px 0 10px;
+      line-height: 1.28;
+    }
+    .entry-box p { font-size: 0.95rem; color: var(--slate); margin-bottom: 14px; }
+    .entry-price { font-family: 'Source Serif 4', Georgia, serif; font-size: 1.75rem; font-weight: 700; color: var(--navy); margin-bottom: 14px; }
+    .btn-secondary {
+      display: inline-block;
+      background: var(--navy);
+      color: #FFF;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 11px 20px;
+      border-radius: 6px;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+    .btn-secondary:hover { background: var(--navy-dark); }
+    .catalog-section { padding: 28px 0 56px; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+    .section-head h2 {
+      font-family: 'Source Serif 4', Georgia, serif;
+      color: var(--navy);
+      font-size: 1.55rem;
+    }
+    .section-head p { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--slate);
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--navy);
+      color: #FFF;
+      border-color: var(--navy);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 22px;
+    }
+    .ebook-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 8px rgba(22,42,69,0.04);
+    }
+    .ebook-card.hidden { display: none; }
+    .ebook-thumb { display: block; background: #E9EEF4; aspect-ratio: 1 / 1; overflow: hidden; border-bottom: 1px solid var(--border); }
+    .ebook-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ebook-body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+    .ebook-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: #E8EEF5;
+      padding: 3px 9px;
+      border-radius: 4px;
+    }
+    .pill-entry { background: var(--copper-light); color: var(--copper); }
+    .ebook-body h3 {
+      font-family: 'Source Serif 4', Georgia, serif;
+      color: var(--navy);
+      font-size: 1.12rem;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+    .ebook-sub { font-size: 0.9rem; color: var(--muted); margin-bottom: 12px; flex: 1; }
+    .ebook-info {
+      font-size: 0.84rem;
+      color: var(--slate);
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-bottom: 14px;
+    }
+    .ebook-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #EEF1F4;
+    }
+    .ebook-price { font-family: 'Source Serif 4', Georgia, serif; font-size: 1.3rem; font-weight: 700; color: var(--navy); }
+    .btn-card {
+      background: var(--navy);
+      color: #FFF;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 6px;
+    }
+    .btn-card:hover { background: var(--copper); }
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--copper);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-top: 36px;
+      font-size: 0.94rem;
+    }
+    .callout strong { color: var(--navy); }
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--navy); font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <span class="eyebrow">Felipe de Deus • Acervo Técnico Oficial</span>
+      <h1>Engenharia de Manutenção: Gestão de ativos ao longo do ciclo de vida</h1>
+      <p>Livro completo, 14 guias práticos por capítulo e 35 ferramentas editáveis em planilhas (.xlsx) para Microsoft Excel, LibreOffice Calc ou Google Planilhas — com compra e entrega imediata pela Hotmart.</p>
+    </div>
+  </header>
+
+  <section class="featured-section">
+    <div class="container">
+      <div class="featured-grid">
+        <div class="kit-hero">
+          <img src="capas/01_CAPA_KIT_COMPLETO.png" alt="Capa Kit Completo — Engenharia de Manutenção">
+          <div>
+            <span class="kit-badge">Única edição digital com o Livro Completo</span>
+            <h2>Kit Completo: Livro (297 p.) + 14 Guias + 35 Planilhas (.xlsx)</h2>
+            <p>Todo o método integrado do projeto ao fim de vida útil, com os 14 e-books aprofundados e todas as 35 planilhas práticas (Anexos A1–A33 + Cap. 0 e Cap. 13). O livro completo digital é exclusivo deste Kit.</p>
+            <div class="kit-price-row">
+              <span class="kit-price">R$ 247,00</span>
+              <span class="kit-anchor">em até 12x ou PIX • economia de 67% vs. itens avulsos</span>
+            </div>
+            <a href="https://pay.hotmart.com/Y109245283F" target="_blank" rel="noopener" class="btn-primary">Acessar o Kit Completo na Hotmart →</a>
+          </div>
+        </div>
+
+        <div class="entry-box">
+          <div>
+            <span class="pill pill-entry">Comece por aqui • Material Inicial</span>
+            <h2>E-book 00: Manutenção que fala a língua do negócio</h2>
+            <p>Quer testar o método antes de levar o Kit Completo? Comece pelo Capítulo 0 com o Mapa dos 14 Capítulos, Plano de 7 Dias e a planilha prática de <strong>Diagnóstico Inicial (.xlsx)</strong> para localizar seu principal gargalo.</p>
+            <p style="font-size:0.86rem;color:#5A6572;">Quem adquire o E-book 00 tem condição especial de upgrade para o Kit Completo com crédito integral do valor investido.</p>
+          </div>
+          <div>
+            <div class="entry-price">R$ 19,90</div>
+            <a href="https://pay.hotmart.com/N109249007X?checkoutMode=10" target="_blank" rel="noopener" class="btn-secondary" style="width:100%;">Começar pelo E-book 00 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Catálogo de Guias por Capítulo (E-books 00 a 13)</h2>
+          <p>Ataque um gargalo específico agora com guia em PDF + planilhas (.xlsx) prontas para uso.</p>
+        </div>
+        <div class="filters" role="tablist" aria-label="Filtrar guias por fase">
+          <button class="filter-btn active" data-filter="all">Todos (14)</button>
+          <button class="filter-btn" data-filter="base">Base &amp; Projeto (0–2)</button>
+          <button class="filter-btn" data-filter="operacao">Operação &amp; Risco (3–7)</button>
+          <button class="filter-btn" data-filter="gestao">Fim de Vida &amp; Gestão (8–13)</button>
+        </div>
+      </div>
+
+      <div class="grid" id="ebook-grid">
+        
+      <article class="ebook-card" data-phase="base">
+        <a href="https://pay.hotmart.com/N109249007X?checkoutMode=10" target="_blank" rel="noopener" class="ebook-thumb">
+          <img src="capas/03_CAPA_E00.png" alt="Capa E00 – Manutenção que fala a língua do negócio" loading="lazy">
+        </a>
+        <div class="ebook-body">
+          <div class="ebook-meta">
+            <span class="pill">Cap. 0 • Base &amp; Projeto</span>
+            <span class="pill pill-entry">Porta de Entrada</span>
+          </div>
+          <h3>Manutenção que fala a língua do negócio</h3>
+          <p class="ebook-sub">Como sair do &quot;consertou, voltou&quot; e começar a decidir por disponibilidade, custo total e risco</p>
+          <div class="ebook-info">PDF completo + <strong>1 planilha (.xlsx)</strong> + Plano 7 Dias + Checklist</div>
+          <div class="ebook-foot">
+            <div class="ebook-price">R$ 19,90</div>
+            <a href="https://pay.hotmart.com/N109249007X?checkoutMode=10" target="_blank" rel="noopener" class="btn-card">Acessar na Hotmart →</a>
+          </div>
+        </div>
+      </article>
+      <article class="ebook-card" data-phase="base">
+        <a href="https://pay.hotmart.com/V109246776T" target="_blank" rel="noopener" class="ebook-thumb">
+          <img src="capas/02_CAPA_E01.png" alt="Capa E01 – Manutenção que funciona por gestão, não por hábito" loading="lazy">
+        </a>
+        <div class="ebook-body">
+          <div class="ebook-meta">
+            <span class="pill">Cap. 1 • Base &amp; Projeto</span>
+            
+          </div>
+          <h3>Manutenção que funciona por gestão, não por hábito</h3>
+          <p class="ebook-sub">Processos com dono, avaliação de maturidade que ensina e evidência que dispensa a memória de alguém</p>
+          <div class="ebook-info">PDF completo + <strong>6 planilhas (.xlsx)</strong> + Plano 7 Dias + Checklist</div>
+          <div class="ebook-foot">
+            <div class="ebook-price">R$ 49,90</div>
+            <a href="https://pay.hotmart.com/V109246776T" target="_blank" rel="noopener" class="btn-card">Acessar na Hotmart →</a>
+          </div>
+        </div>
+      </article>
+      <article class="ebook-card" data-phase="base">
+        <a href="https://pay.hotmart.com/T109249160B" target="_blank" rel="noopener" class="ebook-thumb">
+          <img src="capas/04_CAPA_E02.png" alt="Capa E02 – Manutenção que entra no projeto, não só na partida" loading="lazy">
+        </a>
+        <div class="ebook-body">
+          <div class="ebook-meta">
+            <span class="pill">Cap. 2 • Base &amp; Projeto</span>
+            
+          </div>
+          <h3>Manutenção que entra no projeto, não só na partida</h3>
+          <p class="ebook-sub">Como colocar a voz da manutenção no projeto, na especificação e na entrega técnica</p>
+          <div class="ebook-info">PDF completo + <strong>4 planilhas (.xlsx)</strong> + Plano 7 Dias + Checklist</div>
+          <div class="ebook-foot">
+            <div class="ebook-price">R$ 49,90</div>
+            <a href="https://pay.hotmart.com/T109249160B" target="_blank" rel="noopener" class="btn-card">Acessar na Hotmart →</a>
+          </div>
+        </div>
+      </article>
+      <article class="ebook-card" data-phase="operacao">
+        <a href="https://pay.hotmart.com/V109249311E" target="_blank" rel="noopener" class="ebook-thumb">
+          <img src="capas/05_CAPA_E03.png" alt="Capa E03 – Manutenção que prioriza com critério, não por insistência" loading="lazy">
+        </a>
+        <div class="ebook-body">
+          <div class="ebook-meta">
+            <span class="pill">Cap. 3 • Operação &amp; Risco</span>
+            
+          </div>
+          <h3>Manutenção que prioriza com critério, não por insistência</h3>
+          <p class="ebook-sub">Criticidade escrita, riscos com dono e contingências que viram ordem no sistema</p>
+          <div class="ebook-info">PDF completo + <strong>4 planilhas (.xlsx)</strong> + Plano 7 Dias + Checklist</div>
+          <div class="ebook-foot">
+            <div class="ebook-price">R$ 49,90</div>
+            <a href="https://pay.hotmart.com/V109249311E" target="_blank" rel="noopener" class="btn-card">Acessar na Hotmart →</a>
+          </div>
+        </div>
+      </article>
+      <article class="ebook-card" data-phase="operacao">
+        <a href="https://pay.hotmart.com/G109249595A" target="_blank" rel="noopener" class="ebook-thumb">
+          <img src="capas/06_CAPA_E04.png" alt="Capa E04 – Manutenção que executa e registra com fidelidade, não só planeja" loading="lazy">
+        </a>
+        <div class="ebook-body">
+          <div class="ebook-meta">
+            <span class="pill">Cap. 4 • Operação &amp; Risco</span>
+            
+          </div>
+          <h3>Manutenção que executa e registra com fidelidade, não só planeja</h3>
+          <p class="ebook-sub">Planos ativos, ordens prontas, paradas com escopo congelado e confirmações que dizem a verdade</p>
+          <div class="ebook-info">PDF completo + <strong>5 planilhas (.xlsx)</strong> + Plano 7 Dias + Checklist</div>
+          <div class="ebook-foot">
+            <div class="ebook-price">R$ 49,90</div>
+            <a href="https://pay.hotmart.com/G109249595A" target="_blank" rel="noopener" class="btn-card">Acessar na Hotmart →</a>
+          </div>
+        </div>
+      </article>
+      <article class="ebook-card" data-phase="operacao">
+        <a href="https://pay.hotmart.com/N109249688Y" target="_blank" rel="noopener" class="ebook-thumb">
+          <img src="capas/07_CAPA_E05.png" alt="Capa E05 – Manutenção que termina em decisão, não em alarme limpo" loading="lazy">
+        </a>
+        <div class="ebook-body">
+          <div class="ebook-meta">
+            <span class="pill">Cap. 5 • Operação &amp; Risco</span>
+            
+          </div>
+          <h3>Manutenção que termina em decisão, não em alarme limpo</h3>
+          <p class="ebook-sub">O sinal certo, o alarme vinculado antes de ser limpo e a medição que vira ordem</p>
+          <div class="ebook-info">PDF completo + <strong>2 planilhas (.xlsx)</strong> + Plano 7 Dias + Checklist</div>
+          <div class="ebook-foot">
+            <div class="ebook-price">R$ 39,90</div>
+            <a href="https://pay.hotmart.com/N109249688Y" target="_blank" rel="noopener" class="btn-card">Acessar na Hotmart →</a>
+          </div>
+        </div>
+      </article>
+      <article class="ebook-card" data-phase="operacao">
+        <a href="https://pay.hotmart.com/L109250656P" target="_blank" rel="noopener" class="ebook-thumb">
+          <img src="capas/08_CAPA_E06.png" alt="Capa E06 – Manutenção que estoca pelo risco, não pelo valor parado" loading="lazy">
+        </a>
+        <div class="ebook-body">
+          <div class="ebook-meta">
+            <span class="pill">Cap. 6 • Operação &amp; Risco</span>
+            
+          </div>
+          <h3>Manutenção que estoca pelo risco, não pelo valor parado</h3>
+          <p class="ebook-sub">Prioridade escrita, causas do excesso com ação e reposição automática revisada</p>
+          <div class="ebook-info">PDF completo + <strong>3 planilhas (.xlsx)</strong> + Plano 7 Dias + Checklist</div>
+          <div class="ebook-foot">
+            <div class="ebook-price">R$ 49,90</div>
+            <a href="https://pay.hotmart.com/L109250656P" target="_blank" rel="noopener" class="btn-card">Acessar na Hotmart →</a>
+          </div>
+        </div>
+      </article>
+      <article class="ebook-card" data-phase="operacao">
+        <a href="https://pay.hotmart.com/Y109250770X" target="_blank" rel="noopener" class="ebook-thumb">
+          <img src="capas/09_CAPA_E07.png" alt="Capa E07 – Manutenção que terceiriza a execução, não a responsabilidade" loading="lazy">
+        </a>
+        <div class="ebook-body">
+          <div class="ebook-meta">
+            <span class="pill">Cap. 7 • Operação &amp; Risco</span>
+            
+          </div>
+          <h3>Manutenção que terceiriza a execução, não a responsabilidade</h3>
+          <p class="ebook-sub">Homologação com evidência, chamados que melhoram o contrato e histórico técnico com a organização</p>
+          <div class="ebook-info">PDF completo + <strong>2 planilhas (.xlsx)</strong> + Plano 7 Dias + Checklist</div>
+          <div class="ebook-foot">
+            <div class="ebook-price">R$ 39,90</div>
+            <a href="https://pay.hotmart.com/Y109250770X" target="_blank" rel="noopener" class="btn-card">Acessar na Hotmart →</a>
+          </div>
+        </div>
+      </article>
+      <article class="ebook-card" data-phase="gestao">
+        <a href="https://pay.hotmart.com/M109250844F" target="_blank" rel="noopener" class="ebook-thumb">
+          <img src="capas/10_CAPA_E08.png" alt="Capa E08 – Manutenção que decide o fim de vida com evidência, não por preocupação" loading="lazy">
+        </a>
+        <div class="ebook-body">
+          <div class="ebook-meta">
+            <span class="pill">Cap. 8 • Fim de Vida &amp; Gestão</span>
+            
+          </div>
+          <h3>Manutenção que decide o fim de vida com evidência, não por preocupação</h3>
+          <p class="ebook-sub">Necessidade validada, custo do ciclo de vida e adiamento com gatilho</p>
+          <div class="ebook-info">PDF completo + <strong>2 planilhas (.xlsx)</strong> + Plano 7 Dias + Checklist</div>
+          <div class="ebook-foot">
+            <div class="ebook-price">R$ 39,90</div>
+            <a href="https://pay.hotmart.com/M109250844F" target="_blank" rel="noopener" class="btn-card">Acessar na Hotmart →</a>
+          </div>
+        </div>
+      </article>
+      <article class="ebook-card" data-phase="gestao">
+        <a href="https://pay.hotmart.com/X109250954H" target="_blank" rel="noopener" class="ebook-thumb">
+          <img src="capas/11_CAPA_E09.png" alt="Capa E09 – Manutenção que aprende com a falha, não só a repara" loading="lazy">
+        </a>
+        <div class="ebook-body">
+          <div class="ebook-meta">
+            <span class="pill">Cap. 9 • Fim de Vida &amp; Gestão</span>
+            
+          </div>
+          <h3>Manutenção que aprende com a falha, não só a repara</h3>
+          <p class="ebook-sub">Causa confirmada por evidência, reincidência visível e correção na origem com rastro</p>
+          <div class="ebook-info">PDF completo + <strong>1 planilha (.xlsx)</strong> + Plano 7 Dias + Checklist</div>
+          <div class="ebook-foot">
+            <div class="ebook-price">R$ 39,90</div>
+            <a href="https://pay.hotmart.com/X109250954H" target="_blank" rel="noopener" class="btn-card">Acessar na Hotmart →</a>
+          </div>
+        </div>
+      </article>
+      <article class="ebook-card" data-phase="gestao">
+        <a href="https://pay.hotmart.com/Q109251008B" target="_blank" rel="noopener" class="ebook-thumb">
+          <img src="capas/12_CAPA_E10.png" alt="Capa E10 – Manutenção que decide por números confiáveis, não opinião formatada" loading="lazy">
+        </a>
+        <div class="ebook-body">
+          <div class="ebook-meta">
+            <span class="pill">Cap. 10 • Fim de Vida &amp; Gestão</span>
+            
+          </div>
+          <h3>Manutenção que decide por números confiáveis, não opinião formatada</h3>
+          <p class="ebook-sub">Regra escrita e versionada, mês sem eventos bem tratado e base verificada</p>
+          <div class="ebook-info">PDF completo + <strong>1 planilha (.xlsx)</strong> + Plano 7 Dias + Checklist</div>
+          <div class="ebook-foot">
+            <div class="ebook-price">R$ 39,90</div>
+            <a href="https://pay.hotmart.com/Q109251008B" target="_blank" rel="noopener" class="btn-card">Acessar na Hotmart →</a>
+          </div>
+        </div>
+      </article>
+      <article class="ebook-card" data-phase="gestao">
+        <a href="https://pay.hotmart.com/A109251080E" target="_blank" rel="noopener" class="ebook-thumb">
+          <img src="capas/13_CAPA_E11.png" alt="Capa E11 – Manutenção que defende o orçamento pelo risco, não pelo total" loading="lazy">
+        </a>
+        <div class="ebook-body">
+          <div class="ebook-meta">
+            <span class="pill">Cap. 11 • Fim de Vida &amp; Gestão</span>
+            
+          </div>
+          <h3>Manutenção que defende o orçamento pelo risco, não pelo total</h3>
+          <p class="ebook-sub">Ponte por categorias, base zero com premissas e CAPEX ligado ao risco registrado</p>
+          <div class="ebook-info">PDF completo + <strong>1 planilha (.xlsx)</strong> + Plano 7 Dias + Checklist</div>
+          <div class="ebook-foot">
+            <div class="ebook-price">R$ 39,90</div>
+            <a href="https://pay.hotmart.com/A109251080E" target="_blank" rel="noopener" class="btn-card">Acessar na Hotmart →</a>
+          </div>
+        </div>
+      </article>
+      <article class="ebook-card" data-phase="gestao">
+        <a href="https://pay.hotmart.com/Y109251131U" target="_blank" rel="noopener" class="ebook-thumb">
+          <img src="capas/14_CAPA_E12.png" alt="Capa E12 – Manutenção que forma pessoas e guarda o saber, não depende de memória" loading="lazy">
+        </a>
+        <div class="ebook-body">
+          <div class="ebook-meta">
+            <span class="pill">Cap. 12 • Fim de Vida &amp; Gestão</span>
+            
+          </div>
+          <h3>Manutenção que forma pessoas e guarda o saber, não depende de memória</h3>
+          <p class="ebook-sub">Competências pelo papel, integração com régua e passagem de bastão escrita</p>
+          <div class="ebook-info">PDF completo + <strong>2 planilhas (.xlsx)</strong> + Plano 7 Dias + Checklist</div>
+          <div class="ebook-foot">
+            <div class="ebook-price">R$ 39,90</div>
+            <a href="https://pay.hotmart.com/Y109251131U" target="_blank" rel="noopener" class="btn-card">Acessar na Hotmart →</a>
+          </div>
+        </div>
+      </article>
+      <article class="ebook-card" data-phase="gestao">
+        <a href="https://pay.hotmart.com/W109251180B" target="_blank" rel="noopener" class="ebook-thumb">
+          <img src="capas/15_CAPA_E13.png" alt="Capa E13 – Manutenção que caminha por passos evidenciados, não por nota isolada" loading="lazy">
+        </a>
+        <div class="ebook-body">
+          <div class="ebook-meta">
+            <span class="pill">Cap. 13 • Fim de Vida &amp; Gestão</span>
+            
+          </div>
+          <h3>Manutenção que caminha por passos evidenciados, não por nota isolada</h3>
+          <p class="ebook-sub">Maturidade como percurso, governança de temas transversais e próximo passo na segunda-feira</p>
+          <div class="ebook-info">PDF completo + <strong>1 planilha (.xlsx)</strong> + Plano 7 Dias + Checklist</div>
+          <div class="ebook-foot">
+            <div class="ebook-price">R$ 39,90</div>
+            <a href="https://pay.hotmart.com/W109251180B" target="_blank" rel="noopener" class="btn-card">Acessar na Hotmart →</a>
+          </div>
+        </div>
+      </article>
+      </div>
+
+      <div class="callout">
+        <strong>Sobre formatos e independência autoral:</strong> todas as planilhas são entregues em formato padrão <code>.xlsx</code> (compatíveis com Microsoft Excel, LibreOffice Calc ou importação no Google Planilhas), acompanhadas de aba <em>Instruções</em> e exemplos rotulados como <em>Ilustrativo – dados fictícios</em>. Garantia incondicional de 7 dias pela Hotmart. O livro completo digital (297 páginas) é exclusivo do Kit Completo; a edição física (capa comum sob demanda) será disponibilizada separadamente na Amazon.
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p><strong>Felipe de Deus</strong> — Engenheiro mecânico, mestre em Economia (UFPR) e consultor de manutenção.</p>
+      <p style="margin-top:6px;">Obra autoral independente baseada em literatura técnica pública, normas (ISO 55000, EN 16646, EN 13306, ABNT NBR 5462) e experiência generalizada — sem vínculo com empregadores e sem promessa de resultados garantidos.</p>
+      <p style="margin-top:8px;">Hub oficial e contato: <a href="https://monocard.me/felipedeus01" target="_blank" rel="noopener">monocard.me/felipedeus01</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.ebook-card');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        cards.forEach(c => {
+          c.classList.toggle('hidden', f !== 'all' && c.dataset.phase !== f);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
