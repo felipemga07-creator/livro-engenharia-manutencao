@@ -236,11 +236,16 @@
         <div class="price-sub">Condição exclusiva de upgrade imediato para compradores do E-book 00 (em até 12x no cartão ou PIX)</div>
 
         <div class="widget-slot">
-          <!-- HOTMART_UPSELL_WIDGET_START -->
-          <div class="widget-placeholder">
-            Botão oficial Hotmart Sales Funnel (1-Click Upsell) será ativado neste espaço.
-          </div>
-          <!-- HOTMART_UPSELL_WIDGET_END -->
+          <!-- HOTMART - Sales Funnel Widget -->
+          <!--- sales funnel container --->
+          <div id="hotmart-sales-funnel"></div>
+
+          <!--- script load and setup --->
+          <script src="https://checkout.hotmart.com/lib/hotmart-checkout-elements.js"></script>
+          <script>
+          checkoutElements.init('salesFunnel').mount('#hotmart-sales-funnel')
+          </script>
+          <!-- HOTMART - Sales Funnel Widget -->
         </div>
 
         <p class="guarantee" style="color: #B8C7D9;">
